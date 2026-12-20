@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RelatedLinks from '$lib/components/ui/RelatedLinks.svelte';
 	import MetaTags from '$lib/components/ui/MetaTags.svelte';
 	import { topicById } from '$lib/data';
 	import type { Quote, Topic } from '$lib/schema';
@@ -222,6 +223,19 @@
 			{/each}
 		</div>
 	</div>
+
+	<RelatedLinks
+		groups={[
+			{
+				title: `Autres œuvres de ${data.author.name}`,
+				links: data.otherWorks.map((w) => ({ label: w.title, href: `/oeuvres/${w.slug}` }))
+			},
+			{
+				title: 'Le Père',
+				links: [{ label: data.author.name, href: `/peres/${data.author.slug}` }]
+			}
+		]}
+	/>
 
 	{#if openQuote}
 		<QuotePanelAside quote={openQuote} onClose={closePanel} label="À propos de la citation" />

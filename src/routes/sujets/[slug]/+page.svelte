@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import RelatedLinks from '$lib/components/ui/RelatedLinks.svelte';
 	import MetaTags from '$lib/components/ui/MetaTags.svelte';
 	import { metaDescription } from '$lib/utils/meta-description';
 	import { authorById, workById, topicById } from '$lib/data';
@@ -829,6 +830,25 @@
 			</div>
 		</aside>
 	{/if}
+
+	<RelatedLinks
+		groups={[
+			{
+				title: 'Sujet parent',
+				links: data.parent
+					? [{ label: data.parent.label, href: `/sujets/${data.parent.slug}` }]
+					: []
+			},
+			{
+				title: 'Sous-sujets',
+				links: data.children.map((t) => ({ label: t.label, href: `/sujets/${t.slug}` }))
+			},
+			{
+				title: 'Sujets voisins',
+				links: data.siblings.map((t) => ({ label: t.label, href: `/sujets/${t.slug}` }))
+			}
+		]}
+	/>
 
 	{#if openQuote}
 		<QuotePanelAside quote={openQuote} onClose={closePanel} />
