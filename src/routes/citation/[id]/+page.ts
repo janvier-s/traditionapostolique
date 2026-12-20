@@ -1,5 +1,11 @@
 import { error } from '@sveltejs/kit';
-import { quoteById, authorById, workById, topicById } from '$lib/data';
+import { quotes, quoteById, authorById, workById, topicById } from '$lib/data';
+
+// Enumerate every quote so each /citation/[id] is prerendered. Without this the
+// pages are only reachable via client-side links, so they 404 on static hosting.
+export function entries() {
+	return quotes.map((q) => ({ id: String(q.id) }));
+}
 
 export function load({ params }) {
 	const id = Number(params.id);

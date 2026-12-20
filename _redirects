@@ -1,1 +1,2 @@
-# Cloudflare Pages redirects — populated by routes that need redirects
+# Cloudflare Pages redirects
+https://www.traditionapostolique.fr/* https://traditionapostolique.fr/:splat 301
