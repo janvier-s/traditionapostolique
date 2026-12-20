@@ -82,7 +82,7 @@
 	title={data.author.dates ? `${data.author.name} (${data.author.dates})` : data.author.name}
 	type="article"
 	noindex={data.quotes.length === 0}
-	description={`Citations patristiques de ${data.author.name}${data.author.dates ? ` (${data.author.dates})` : ''}${data.author.region ? `, ${data.author.region}` : ''}.`}
+	description={`${data.quotes.length} citation${data.quotes.length > 1 ? 's' : ''} patristique${data.quotes.length > 1 ? 's' : ''} de ${data.author.name}${data.author.dates ? ` (${data.author.dates})` : ''}${data.author.region ? `, ${data.author.region}` : ''}, traduites en français et classées par sujet.`}
 />
 <JsonLd
 	data={{

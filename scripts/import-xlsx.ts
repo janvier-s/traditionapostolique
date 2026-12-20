@@ -20,6 +20,8 @@ const OUT_DIR = join(process.cwd(), 'src/lib/data');
 
 function slugify(s: string): string {
 	return s
+		.replace(/œ/gi, 'oe')
+		.replace(/æ/gi, 'ae')
 		.toLowerCase()
 		.normalize('NFD')
 		.replace(/[̀-ͯ]/g, '')

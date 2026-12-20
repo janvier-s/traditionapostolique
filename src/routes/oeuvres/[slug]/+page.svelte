@@ -65,13 +65,23 @@
 		}
 		return [...byTopic.values()].sort((x, y) => x.topic.id - y.topic.id);
 	});
+	// Unique, informative description: quote count + main topics covered.
+	const workDescription = $derived.by(() => {
+		const n = data.quotes.length;
+		const topics = groups
+			.slice(0, 3)
+			.map((g) => g.topic.label)
+			.join(', ');
+		const base = `${n} citation${n > 1 ? 's' : ''} de ${data.author.name}${data.author.dates ? ` (${data.author.dates})` : ''} extraite${n > 1 ? 's' : ''} de « ${data.work.title} », en français`;
+		return topics ? `${base}. Sujets : ${topics}.` : `${base}.`;
+	});
 </script>
 
 <MetaTags
 	title={data.work.title}
+	fullTitle={`${data.work.title} · ${data.author.name} · Tradition Apostolique`}
 	type="article"
-	description={data.work.description ??
-		`Citations tirées de ${data.work.title} (${data.author.name}).`}
+	description={data.work.description ?? workDescription}
 />
 <JsonLd
 	data={{

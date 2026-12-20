@@ -1,2 +1,5 @@
 # Cloudflare Pages redirects
 https://www.traditionapostolique.fr/* https://traditionapostolique.fr/:splat 301
+/oeuvres/m-urs-des-manicheens-52 /oeuvres/moeurs-des-manicheens-52 301
+/oeuvres/uvres-et-aumones-106 /oeuvres/oeuvres-et-aumones-106 301
+/sujets/la-redemption-l-uvre-du-christ /sujets/la-redemption-l-oeuvre-du-christ 301

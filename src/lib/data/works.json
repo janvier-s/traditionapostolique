@@ -360,7 +360,7 @@
 	},
 	{
 		"id": 52,
-		"slug": "m-urs-des-manicheens-52",
+		"slug": "moeurs-des-manicheens-52",
 		"title": "Mœurs des Manichéens",
 		"alternativeTitles": ["Mœurs des Manichéens"],
 		"authorId": 10
@@ -726,7 +726,7 @@
 	},
 	{
 		"id": 106,
-		"slug": "uvres-et-aumones-106",
+		"slug": "oeuvres-et-aumones-106",
 		"title": "Œuvres et aumônes",
 		"alternativeTitles": ["Sur les œuvres et l’aumône [Traité 9]"],
 		"authorId": 17
