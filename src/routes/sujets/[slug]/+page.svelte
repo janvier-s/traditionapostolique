@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import MetaTags from '$lib/components/ui/MetaTags.svelte';
+	import { metaDescription } from '$lib/utils/meta-description';
 	import { authorById, workById, topicById } from '$lib/data';
 	import { renderFr, escapeHtml } from '$lib/utils/render-fr';
 	import { inlineCitation } from '$lib/utils/format-citation';
@@ -314,20 +315,25 @@
 
 	const citationOf = (q: Quote) =>
 		inlineCitation(q, q.workId ? (workById(q.workId) ?? undefined) : undefined);
+
+	const topicDescription = $derived(
+		metaDescription(data.topic.description) ??
+			`Citations des Pères de l'Église sur ${data.topic.label}, traduites en français.`
+	);
 </script>
 
 <MetaTags
 	title={data.topic.label}
 	separator="d'après la"
 	type="article"
-	description={data.topic.description ?? `Citations patristiques sur ${data.topic.label}.`}
+	description={topicDescription}
 />
 <JsonLd
 	data={{
 		'@context': 'https://schema.org',
 		'@type': 'Article',
 		headline: `${data.topic.label} d'après la Tradition Apostolique`,
-		description: data.topic.description ?? `Citations patristiques sur ${data.topic.label}.`,
+		description: topicDescription,
 		inLanguage: 'fr-FR',
 		isPartOf: {
 			'@type': 'WebSite',
@@ -382,7 +388,9 @@
 							aria-expanded={topicPanelOpen}
 							class="inline-flex items-baseline gap-2 label-meta transition-colors hover:text-accent"
 						>
-							<span class="underline decoration-subtle underline-offset-4 hover:decoration-accent">Index du sujet</span>
+							<span class="underline decoration-subtle underline-offset-4 hover:decoration-accent"
+								>Index du sujet</span
+							>
 							<span aria-hidden="true">→</span>
 						</button>
 					{/if}
@@ -393,7 +401,9 @@
 					{@const teaserEnd = cut > 0 && cut < 320 ? cut : Math.min(280, desc.length)}
 					{@const teaser = desc.slice(0, teaserEnd).trim()}
 					{@const hasMore = desc.length > teaser.length}
-					<div class="mt-4 max-w-prose font-body text-[14px] leading-[1.6] text-muted [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-accent">
+					<div
+						class="mt-4 max-w-prose font-body text-[14px] leading-[1.6] text-muted [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-accent"
+					>
 						{#if descExpanded || !hasMore}
 							<p style="white-space: pre-line;">{@html renderFr(desc)}</p>
 						{:else}
