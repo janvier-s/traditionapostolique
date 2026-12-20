@@ -6,7 +6,7 @@
 export function metaDescription(text: string | null | undefined, max = 155): string | undefined {
 	if (!text) return undefined;
 	const first = text
-		.split(/\n\s*\n/)[0]
+		.split(/\n\s*\n/)[0]!
 		.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
 		.replace(/[*_`#>]+/g, '')
 		.replace(/\s+/g, ' ')
